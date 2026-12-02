@@ -15,9 +15,9 @@
       "tintable": true,
       "featured": true,
       "iconCount": 2170,
-      "sizeBytes": 876548,
+      "sizeBytes": 875755,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/lucide.pciconpack",
-      "sha256": "bb63aa843b785147223526fc5cb88db5ae4646d6a3ba8103a294eb039e002a2f"
+      "sha256": "8c44403ab06b7516d3db087c403871555fe84081b9d3f04f988d3df447d9f6cd"
     },
     {
       "id": "tabler-outline",
@@ -33,9 +33,9 @@
       "tintable": true,
       "featured": true,
       "iconCount": 5525,
-      "sizeBytes": 2466914,
+      "sizeBytes": 2461515,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/tabler-outline.pciconpack",
-      "sha256": "28d3a529704c3cd4e58d977053ff097274369d5106428e70c7d52e5df4f066ee"
+      "sha256": "7fbb3dba25302d6c193b338e1ae05b02f968ec8a2b02e3a046413bd975f34024"
     },
     {
       "id": "tabler-filled",
@@ -51,9 +51,9 @@
       "tintable": true,
       "featured": false,
       "iconCount": 1373,
-      "sizeBytes": 708758,
+      "sizeBytes": 705877,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/tabler-filled.pciconpack",
-      "sha256": "3de43a10edd84ac7173f87ffb6f704e4b950afaff75b9ed417aff2a51845d691"
+      "sha256": "ec8f6e59d3d4db3e01b79cb712738937e911b255c820e8ed46e42a09523eaa46"
     },
     {
       "id": "phosphor-regular",
@@ -69,9 +69,9 @@
       "tintable": true,
       "featured": true,
       "iconCount": 1248,
-      "sizeBytes": 536496,
+      "sizeBytes": 535513,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/phosphor-regular.pciconpack",
-      "sha256": "0f2bde326f79559b210d77f5cb7bfb3187ee7588edb078c962f46bb73fbc8873"
+      "sha256": "71e176d268f057e6f6271aab9aed2dbd9cb001b7067b46b641fd02702ebe0460"
     },
     {
       "id": "phosphor-duotone",
@@ -87,9 +87,9 @@
       "tintable": true,
       "featured": false,
       "iconCount": 1248,
-      "sizeBytes": 600578,
+      "sizeBytes": 599253,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/phosphor-duotone.pciconpack",
-      "sha256": "18696833d575a7c50c32584cc880e51900a1d083085780750b3664a19d19d186"
+      "sha256": "4e6eaece58d6ac109d5e7944a231116ca6ee2599556f8314774ffd939b0afb75"
     },
     {
       "id": "simple-icons",
@@ -105,9 +105,9 @@
       "tintable": true,
       "featured": true,
       "iconCount": 3476,
-      "sizeBytes": 2952133,
+      "sizeBytes": 2977013,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/simple-icons.pciconpack",
-      "sha256": "e463ea4eecd44a9a175a20bc076a8b0dbae9e81af7cc9dfa80713255a249a21d"
+      "sha256": "44f1c267b4fc3429c035828b9be5f6f9c34181efb577f04eadd7ce03eaad479f"
     },
     {
       "id": "material-symbols",
@@ -123,9 +123,9 @@
       "tintable": true,
       "featured": false,
       "iconCount": 3945,
-      "sizeBytes": 2102824,
+      "sizeBytes": 2102662,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/material-symbols.pciconpack",
-      "sha256": "b8462cbee34afb5a97c4428bfd06146836a8bf79cda1350ba57b64c49c527800"
+      "sha256": "f2fb26b9a203d4187bea8eb391b13472fc9719a297ec2536edf18c845864e6aa"
     },
     {
       "id": "bootstrap-icons",
@@ -141,9 +141,9 @@
       "tintable": true,
       "featured": false,
       "iconCount": 2078,
-      "sizeBytes": 967730,
+      "sizeBytes": 965319,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/bootstrap-icons.pciconpack",
-      "sha256": "76366d3eea29d351a9508aa447616e452f4d4863ec6ac24f75bf30602dee8f7a"
+      "sha256": "19bb1649f35fb9813aa09d427af19b0bca5532609a57cd531ff4710147f780ec"
     },
     {
       "id": "game-icons",
@@ -159,9 +159,9 @@
       "tintable": true,
       "featured": true,
       "iconCount": 4180,
-      "sizeBytes": 3986213,
+      "sizeBytes": 4082525,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/game-icons.pciconpack",
-      "sha256": "ae84d8205185d6a1ff549ec6a89f25a248cb5509a0fb1e38507731050f16f659"
+      "sha256": "af928d5efe791fbdacc0a7575166a73e1cde5671d959fa3caeca0f3d2eb886a8"
     },
     {
       "id": "fluent-emoji-flat",
@@ -177,9 +177,9 @@
       "tintable": false,
       "featured": true,
       "iconCount": 1595,
-      "sizeBytes": 2412598,
+      "sizeBytes": 2413900,
       "download_url": "https://github.com/mrpoundsign/PoundControl-Plugins/releases/download/iconpacks-v1/fluent-emoji-flat.pciconpack",
-      "sha256": "b74979357176cfb8c925d3bcb9a6b30610162ee177b8712739165e9b063dca38"
+      "sha256": "123699e8bab1b3a9dad5b88d20cfa96c443a1fa9837c8c2651710688017d1614"
     }
   ]
 }
