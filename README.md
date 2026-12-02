@@ -1,10 +1,11 @@
 # PoundControl-Plugins
 
-The official curated plugin catalog for [PoundControl](https://github.com/mrpoundsign/PoundControl).
+The official curated plugin and icon pack catalog for [PoundControl](https://github.com/mrpoundsign/PoundControl).
 
-- **Live Catalog URL**: `https://raw.githubusercontent.com/mrpoundsign/PoundControl-Plugins/main/catalog.json`
+- **Live Plugin Catalog URL**: `https://raw.githubusercontent.com/mrpoundsign/PoundControl-Plugins/main/catalog.json`
+- **Live Icon Pack Catalog URL**: `https://raw.githubusercontent.com/mrpoundsign/PoundControl-Plugins/main/iconpacks.json`
 
-## Catalog Format (`catalog.json`)
+## Plugin Catalog Format (`catalog.json`)
 
 The catalog root is a JSON object with `version` (`1`) and a `plugins` array.
 
@@ -27,7 +28,7 @@ The catalog root is a JSON object with `version` (`1`) and a `plugins` array.
 | `featured` | No | When `true`, sorts the entry to the top of the curated catalog. |
 | `minAppVersion` | No | Minimum recommended PoundControl version. |
 
-## Release & Checksum Expectations
+## Plugin Release & Checksum Expectations
 
 For GitHub Release-hosted plugins, PoundControl downloads release assets using `appinstaller/pkg/updater` and **requires** SHA-256 verification against a `checksums.txt` or `SHA256SUMS.txt` file attached to the release:
 
@@ -36,3 +37,19 @@ For GitHub Release-hosted plugins, PoundControl downloads release assets using `
 ```
 
 Releases for `.sdPlugin` bundles may attach `.streamDeckPlugin` or `.zip` assets (with optional GitHub asset digest or `checksums.txt`).
+
+---
+
+## Curated Icon Packs (`iconpacks.json`)
+
+PoundControl also ships a curated catalog of license-compatible SVG icon packs (`.pciconpack` archives) with search tags, categories, and bundled license/attribution files. See [ICON_PACKS.md](ICON_PACKS.md) for the full `.pciconpack` and `iconpacks.json` specification.
+
+### Rebuilding Curated Icon Packs
+
+Curated `.pciconpack` archives are built reproducibly from pinned upstream releases using Python 3 (stdlib only):
+
+```bash
+python scripts/build_iconpacks.py --out-dir dist --cache-dir .cache --release-tag iconpacks-v1 --write-catalog iconpacks.json
+```
+
+This downloads/caches the pinned upstream icon repositories/tarballs, generates deterministic `.pciconpack` archives in `dist/`, writes `dist/checksums.txt`, and updates `iconpacks.json` with exact `iconCount`, `sizeBytes`, and `sha256` digests.

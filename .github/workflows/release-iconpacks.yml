@@ -1,0 +1,135 @@
+name: Build & Release Curated Icon Packs
+
+on:
+  push:
+    tags:
+      - "iconpacks-v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag used for dry-run download_url generation"
+        required: false
+        default: "iconpacks-v1"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  meta:
+    name: Compute Release Metadata
+    runs-on: ubuntu-latest
+    outputs:
+      is_tag: ${{ steps.info.outputs.is_tag }}
+      tag: ${{ steps.info.outputs.tag }}
+    steps:
+      - name: Determine Tag & Mode
+        id: info
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/iconpacks-v* ]]; then
+            echo "is_tag=true" >> "$GITHUB_OUTPUT"
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_tag=false" >> "$GITHUB_OUTPUT"
+            TAG="${{ inputs.release_tag }}"
+            echo "tag=${TAG:-iconpacks-v1}" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    name: Build, Attest & Publish Icon Packs
+    needs: meta
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build Curated Icon Packs & Checksums
+        run: |
+          python3 scripts/build_iconpacks.py \
+            --out-dir dist \
+            --cache-dir .cache \
+            --release-tag "${{ needs.meta.outputs.tag }}" \
+            --repo "${{ github.repository }}" \
+            --write-catalog dist/iconpacks.json
+
+      - name: Validate Generated Catalog & Dual Checksums
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          dist = Path("dist")
+          c1 = (dist / "checksums.txt").read_text(encoding="utf-8")
+          c2 = (dist / "SHA256SUMS.txt").read_text(encoding="utf-8")
+          assert c1 and c1 == c2, "checksums.txt and SHA256SUMS.txt must be non-empty and identical"
+
+          sums = {}
+          for line in c1.splitlines():
+              digest, fname = line.split("  ", 1)
+              assert re.fullmatch(r"[0-9a-f]{64}", digest), f"invalid digest {digest!r}"
+              sums[fname] = digest
+
+          data = json.loads((dist / "iconpacks.json").read_text(encoding="utf-8"))
+          assert data.get("version") == 1
+          packs = data.get("packs")
+          assert isinstance(packs, list) and len(packs) == 10, f"expected 10 packs, got {len(packs) if isinstance(packs, list) else None}"
+
+          for pk in packs:
+              pid = pk["id"]
+              assert re.fullmatch(r"[a-z0-9-]+", pid)
+              assert pk["iconCount"] > 0 and pk["sizeBytes"] > 0
+              assert pk["download_url"].startswith("https://")
+              assert pk["sha256"] == sums[f"{pid}.pciconpack"]
+
+          print(f"Validated {len(packs)} icon packs and dual checksums cleanly.")
+          PY
+
+      - name: Attest Build Provenance (SLSA OIDC)
+        if: needs.meta.outputs.is_tag == 'true'
+        uses: actions/attest@v4
+        with:
+          subject-checksums: dist/checksums.txt
+
+      - name: Publish GitHub Release
+        if: needs.meta.outputs.is_tag == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ needs.meta.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.pciconpack dist/checksums.txt dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" dist/*.pciconpack dist/checksums.txt dist/SHA256SUMS.txt \
+              --verify-tag \
+              --title "Curated Icon Packs ($TAG)" \
+              --notes "Reproducible license-compatible .pciconpack archives for PoundControl, attested via SLSA Build Provenance. See ICON_PACKS.md and iconpacks.json for licenses, attribution, and SHA-256 digests."
+          fi
+
+      - name: Sync iconpacks.json to main
+        if: needs.meta.outputs.is_tag == 'true'
+        run: |
+          TAG="${{ needs.meta.outputs.tag }}"
+          git fetch origin main
+          git checkout -B main origin/main
+          cp dist/iconpacks.json iconpacks.json
+          if ! git diff --quiet iconpacks.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add iconpacks.json
+            git commit -m "Update iconpacks.json checksums for $TAG"
+            git push origin main
+          else
+            echo "iconpacks.json already matches release checksums."
+          fi

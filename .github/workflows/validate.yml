@@ -14,17 +14,18 @@ permissions:
 
 jobs:
   validate:
-    name: Validate catalog.json
+    name: Validate catalog.json & iconpacks.json
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Validate Catalog Schema
+      - name: Validate Catalog Schemas
         run: |
           python3 - <<'PY'
           import json
-          import sys
+          import os
+          import re
 
           with open("catalog.json", "r", encoding="utf-8") as f:
               data = json.load(f)
@@ -56,4 +57,42 @@ jobs:
               assert repo or (p.get("download_url") or "").strip(), f"plugins[{i}] requires repository or download_url"
 
           print(f"Validated {len(plugins)} curated plugin(s) cleanly.")
+
+          if os.path.exists("iconpacks.json"):
+              with open("iconpacks.json", "r", encoding="utf-8") as f:
+                  ip_data = json.load(f)
+
+              assert isinstance(ip_data, dict), "iconpacks.json root must be a JSON object"
+              assert ip_data.get("version") == 1, f"iconpacks version must be 1, got {ip_data.get('version')!r}"
+              packs = ip_data.get("packs")
+              assert isinstance(packs, list) and len(packs) > 0, "packs must be a non-empty list"
+
+              seen_pack_ids = set()
+              for i, pk in enumerate(packs):
+                  assert isinstance(pk, dict), f"packs[{i}] must be an object"
+                  pk_id = (pk.get("id") or "").strip()
+                  assert pk_id, f"packs[{i}].id is required"
+                  assert re.fullmatch(r"[a-z0-9-]+", pk_id), f"packs[{i}].id must match [a-z0-9-]+ ({pk_id!r})"
+                  assert pk_id not in seen_pack_ids, f"duplicate pack id {pk_id!r}"
+                  seen_pack_ids.add(pk_id)
+
+                  for req in ("name", "version", "author", "license", "attribution", "category", "description"):
+                      assert (pk.get(req) or "").strip(), f"packs[{i}].{req} is required"
+
+                  icon_count = pk.get("iconCount")
+                  size_bytes = pk.get("sizeBytes")
+                  assert isinstance(icon_count, int) and icon_count > 0, f"packs[{i}].iconCount must be > 0"
+                  assert isinstance(size_bytes, int) and size_bytes > 0, f"packs[{i}].sizeBytes must be > 0"
+
+                  dl = (pk.get("download_url") or "").strip()
+                  assert dl.startswith("https://"), f"packs[{i}].download_url must use https:// ({dl!r})"
+                  sha = (pk.get("sha256") or "").strip()
+                  assert re.fullmatch(r"[0-9a-f]{64}", sha), f"packs[{i}].sha256 must be 64 lowercase hex chars ({sha!r})"
+
+                  for opt_url in ("homepage", "icon"):
+                      val = (pk.get(opt_url) or "").strip()
+                      if val:
+                          assert val.startswith("https://"), f"packs[{i}].{opt_url} must use https:// ({val!r})"
+
+              print(f"Validated {len(packs)} curated icon pack(s) cleanly.")
           PY
