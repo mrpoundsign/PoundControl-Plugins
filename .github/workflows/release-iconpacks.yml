@@ -113,6 +113,7 @@ jobs:
           else
             gh release create "$TAG" dist/*.pciconpack dist/checksums.txt dist/SHA256SUMS.txt \
               --verify-tag \
+              --latest=false \
               --title "Curated Icon Packs ($TAG)" \
               --notes "Reproducible license-compatible .pciconpack archives for PoundControl, attested via SLSA Build Provenance. See ICON_PACKS.md and iconpacks.json for licenses, attribution, and SHA-256 digests."
           fi

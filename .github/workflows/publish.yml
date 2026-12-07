@@ -1,0 +1,49 @@
+name: Publish signed catalog
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: catalog-signing
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Validate Catalog Sources
+        run: |
+          python3 - <<'PY'
+          import json
+
+          with open("catalog.json", "r", encoding="utf-8") as f:
+              cat = json.load(f)
+          assert isinstance(cat, dict) and cat.get("version") == 1, "catalog.json version must be 1"
+          assert isinstance(cat.get("plugins"), list) and len(cat["plugins"]) > 0, "catalog.json plugins must be non-empty"
+
+          with open("iconpacks.json", "r", encoding="utf-8") as f:
+              packs = json.load(f)
+          assert isinstance(packs, dict) and packs.get("version") == 1, "iconpacks.json version must be 1"
+          assert isinstance(packs.get("packs"), list) and len(packs["packs"]) > 0, "iconpacks.json packs must be non-empty"
+          print(f"Verified {len(cat['plugins'])} plugins and {len(packs['packs'])} icon packs before signing.")
+          PY
+
+      - name: Sign approved catalogs
+        env:
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: node sign.cjs
+
+      - name: Publish signed catalogs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "catalog-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            dist/catalog.json dist/iconpacks.json \
+            --target "$GITHUB_SHA" \
+            --latest \
+            --title "Curated catalog" \
+            --notes "Signed plugin and icon pack catalogs from $GITHUB_SHA"

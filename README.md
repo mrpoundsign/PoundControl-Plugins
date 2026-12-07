@@ -2,8 +2,17 @@
 
 The official curated plugin and icon pack catalog for [PoundControl](https://github.com/mrpoundsign/PoundControl).
 
-- **Live Plugin Catalog URL**: `https://raw.githubusercontent.com/mrpoundsign/PoundControl-Plugins/main/catalog.json`
-- **Live Icon Pack Catalog URL**: `https://raw.githubusercontent.com/mrpoundsign/PoundControl-Plugins/main/iconpacks.json`
+- **Signed Plugin Catalog URL (Latest Release)**: `https://github.com/mrpoundsign/PoundControl-Plugins/releases/latest/download/catalog.json`
+- **Signed Icon Pack Catalog URL (Latest Release)**: `https://github.com/mrpoundsign/PoundControl-Plugins/releases/latest/download/iconpacks.json`
+- **Source Catalog Files (`main`)**: `catalog.json` and `iconpacks.json`
+
+## Signed Catalog Approval Workflow
+
+Changes to `catalog.json` and `iconpacks.json` on `main` are validated by CI (`Validate Catalog`), but do **not** take effect for PoundControl clients until explicitly approved and signed:
+
+1. Trigger the **Publish signed catalog** (`publish.yml`) workflow on `main`.
+2. Approve the `catalog-signing` GitHub Environment deployment (requires reviewer `mrpoundsign`).
+3. GitHub Actions signs `catalog.json` and `iconpacks.json` using the environment's `CATALOG_SIGNING_KEY` Ed25519 key (verified against [`public.key`](public.key)) and publishes them as `{"payload":"<base64>","signature":"<base64>"}` on the `Latest` GitHub Release.
 
 ## Plugin Catalog Format (`catalog.json`)
 
