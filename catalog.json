@@ -32,6 +32,30 @@
         "localhost:8765"
       ],
       "featured": true
+    },
+    {
+      "id": "com.github.mrpoundsign.poundcontrol.nvidiabroadcast",
+      "name": "NVIDIA Broadcast",
+      "kind": "wasm",
+      "author": "mrpoundsign",
+      "category": "Audio",
+      "description": "Control NVIDIA Broadcast 2.3+ Studio Voice, Noise/Echo Removal, camera backgrounds, effect strength dials, and active devices over its local gateway.",
+      "repository": "https://github.com/mrpoundsign/PoundControl-NvidiaBroadcast",
+      "assetName": "poundcontrol-nvidiabroadcast.wasm",
+      "icon": "https://raw.githubusercontent.com/mrpoundsign/PoundControl-NvidiaBroadcast/main/assets/logo.svg",
+      "allowedHosts": [
+        "127.0.0.1:18100",
+        "127.0.0.1:18101",
+        "127.0.0.1:18102",
+        "127.0.0.1:18103",
+        "127.0.0.1:18104",
+        "127.0.0.1:18105",
+        "127.0.0.1:18106",
+        "127.0.0.1:18107",
+        "127.0.0.1:18108",
+        "127.0.0.1:18109"
+      ],
+      "featured": true
     }
   ]
 }
