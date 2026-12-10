@@ -24,9 +24,9 @@
       "author": "mrpoundsign",
       "category": "Streaming",
       "description": "Control TownCrier neural TTS, Panic Mute, Bot Actions, and installed Plugins (such as CrowdDJ) as first-class buttons & dials.",
-      "repository": "https://github.com/mrpoundsign/TownCrier",
+      "repository": "https://github.com/mrpoundsign/PoundControl-TownCrier",
       "assetName": "poundcontrol-towncrier.wasm",
-      "icon": "https://raw.githubusercontent.com/mrpoundsign/TownCrier/main/assets/icon.png",
+      "icon": "https://raw.githubusercontent.com/mrpoundsign/PoundControl-TownCrier/main/assets/icon.png",
       "allowedHosts": [
         "127.0.0.1:8765",
         "localhost:8765"
