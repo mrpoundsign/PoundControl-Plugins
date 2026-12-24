@@ -7,14 +7,16 @@
       "kind": "wasm",
       "author": "PoundControl",
       "category": "Streaming",
-      "description": "Full Twitch broadcast, chat, and moderation controls using OAuth2 Device Code authentication.",
+      "description": "Full Twitch broadcast, chat, moderation, and Channel Point reward controls with real-time EventSub WebSocket updates and OAuth2 Device Code authentication.",
       "repository": "https://github.com/mrpoundsign/PoundControl-Twitch",
       "assetName": "poundcontrol-twitch.wasm",
       "icon": "https://raw.githubusercontent.com/mrpoundsign/PoundControl-Twitch/main/assets/logo.svg",
       "allowedHosts": [
         "id.twitch.tv",
-        "api.twitch.tv"
+        "api.twitch.tv",
+        "eventsub.wss.twitch.tv"
       ],
+      "minAppVersion": "0.2.0",
       "featured": true
     },
     {
